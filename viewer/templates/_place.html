@@ -1,0 +1,29 @@
+<article class="placecard">
+  {% if p.photo %}
+  <figure class="pphoto">
+    <img src="{{ url_for('place_media', name=trip.name, fname=p.photo) }}" alt="{{ p.name }}" loading="lazy">
+    {% if p.photo_credit %}<figcaption>Photo: {% if p.photo_source %}<a href="{{ p.photo_source }}" target="_blank" rel="noopener">{{ p.photo_credit }}</a>{% else %}{{ p.photo_credit }}{% endif %}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+  <div class="pbody">
+    <h2 class="pname-h">{% if p.num %}<span class="mk-stop k-{{ p.kind }} on">{{ p.num }}</span>{% endif %}{{ p.name }}</h2>
+    {% if p.days %}<p class="pdays">{{ 'Days' if p.days|length > 1 else 'Day' }}
+      {% for d in p.days %}<a href="{{ url_for('day', name=trip.name, num='%02d' % d) }}">{{ d }}</a>{{ ', ' if not loop.last }}{% endfor %}{% if p.grid %} · grid {{ p.grid }}{% endif %}</p>{% endif %}
+    {% if p.about %}<div class="prose">{{ p.about }}</div>{% elif p.note %}<p>{{ p.note }}</p>{% endif %}
+    {% if p.address or p.hours or p.price %}
+    <dl class="facts">
+      {% if p.address %}<div class="wide"><dt>Address</dt><dd>{{ p.address }}</dd></div>{% endif %}
+      {% if p.hours %}<div class="wide"><dt>Opening hours</dt><dd>{{ p.hours }}</dd></div>{% endif %}
+      {% if p.price %}<div class="wide"><dt>Price</dt><dd>{{ p.price }}</dd></div>{% endif %}
+    </dl>
+    {% endif %}
+    <ul class="plinks">
+      {% if p.lat %}<li><button type="button" class="pshow" data-stop="{{ p.id }}">Show on our map</button></li>{% endif %}
+      {% if p.lat or p.address %}<li><a href="https://www.google.com/maps/search/?api=1&query={{ (p.lat ~ ',' ~ p.lon) if p.lat else (p.name ~ ', ' ~ p.address)|urlencode }}" target="_blank" rel="noopener">Google Maps</a></li>{% endif %}
+      {% if p.wikipedia %}<li><a href="{{ p.wikipedia }}" target="_blank" rel="noopener">Wikipedia</a></li>{% endif %}
+      {% if p.website %}<li><a href="{{ p.website }}" target="_blank" rel="noopener">Official website</a></li>{% endif %}
+    </ul>
+    {% if not p.detailed %}<p class="pnote">No details written for this place yet. Ask the planner to add place details when the plan is settled.</p>{% endif %}
+    {% if panel %}<p class="pperma"><a href="{{ url_for('place', name=trip.name, pid=p.id) }}">Open as a page</a></p>{% endif %}
+  </div>
+</article>

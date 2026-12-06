@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Day {{ day.num }} · {{ day.title }}{% endblock %}
+{% block main %}
+<article class="read">
+  <h1>{{ day.title }}</h1>
+  <dl class="facts">
+    <div><dt>Day</dt><dd class="num">{{ day.num }} of {{ trip.days|length }}</dd></div>
+    {% if day.date %}<div class="date"><dt>Date</dt><dd><span class="long">{{ day.date|fdate(true) }}</span><span class="short">{{ day.date|fdate }}</span></dd></div>{% endif %}
+    {% if grid %}<div class="grid"><dt>Grid</dt><dd class="num">{{ grid }}</dd></div>{% endif %}
+    {% if trip.map %}<div class="drive" id="drive" hidden><dt>Driving</dt><dd class="num" id="drive-val"></dd></div>{% endif %}
+    {% if facts['Sleeping at'] %}<div class="wide"><dt>Sleeping at</dt><dd>{{ facts['Sleeping at'] }}</dd></div>{% endif %}
+    {% if facts['Weather expectation'] %}<div class="wide"><dt>Weather</dt><dd>{{ facts['Weather expectation'] }}</dd></div>{% endif %}
+  </dl>
+  <div class="prose">{{ content }}</div>
+  <nav class="pager" aria-label="Previous and next day">
+    {% if prev %}<a class="prev" href="{{ url_for('day', name=trip.name, num=prev.slug) }}"><span>Day {{ prev.num }}</span>{{ prev.title }}</a>{% else %}<span></span>{% endif %}
+    {% if next %}<a class="next" href="{{ url_for('day', name=trip.name, num=next.slug) }}"><span>Day {{ next.num }}</span>{{ next.title }}</a>{% endif %}
+  </nav>
+</article>
+{% endblock %}

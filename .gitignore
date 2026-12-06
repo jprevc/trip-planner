@@ -1,0 +1,6 @@
+.impeccable/hook.cache.json
+.impeccable/questions
+.impeccable/review/
+*.pyc
+__pycache__/
+CLAUDE.local.md

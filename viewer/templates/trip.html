@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ trip.meta.destination or trip.name }}{% endblock %}
+{% block main %}
+{% set m = trip.meta %}
+<article class="read">
+  <h1>{{ m.destination or trip.name }}</h1>
+  <dl class="facts">
+    {% if trip.start and trip.end %}<div class="wide"><dt>Dates</dt><dd>{{ trip.start|fdate }} → {{ trip.end|fdate }} {{ trip.end.year }}</dd></div>
+    <div><dt>Nights</dt><dd class="num">{{ (trip.end - trip.start).days }}</dd></div>{% endif %}
+    {% if m.budget and m.budget.total_eur %}<div><dt>Budget</dt><dd class="num">€{{ '{:,}'.format(m.budget.total_eur) }}</dd></div>{% endif %}
+    {% if m.status %}<div><dt>Status</dt><dd>{{ m.status|capitalize }}</dd></div>{% endif %}
+  </dl>
+  {% if trip.today %}
+  <a class="todaycard" href="{{ url_for('day', name=trip.name, num=trip.today.slug) }}"><b class="disc">{{ trip.today.num }}</b><span><strong>Today</strong>{{ trip.today.title }}</span></a>
+  {% endif %}
+  <div class="prose">
+    {% if m.transport or m.bases or (m.budget and m.budget.notes) %}
+    <table class="kv">
+      {% if m.transport and m.transport.there %}<tr><th>Getting there</th><td>{{ m.transport.there }}</td></tr>{% endif %}
+      {% if m.transport and m.transport.local %}<tr><th>Getting around</th><td>{{ m.transport.local }}</td></tr>{% endif %}
+      {% if m.bases %}<tr><th>Bases</th><td>{% for b in m.bases %}{{ b.where }}, {{ b.nights }} nights from {{ b.from|fdate }}{% if b.lodging and b.lodging != 'TBD' %} ({{ b.lodging }}){% endif %}{% if b.lodging == 'TBD' %}, lodging not booked{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %}</td></tr>{% endif %}
+      {% if m.budget and m.budget.notes %}<tr><th>Budget</th><td>{{ m.budget.notes }}</td></tr>{% endif %}
+    </table>
+    {% endif %}
+    {% if notes %}{{ notes }}{% endif %}
+    <h2 id="days">Day by day</h2>
+    <ol class="dayindex">
+    {% for d in trip.days %}
+      <li><a href="{{ url_for('day', name=trip.name, num=d.slug) }}">
+        <b class="disc">{{ d.num }}</b><span class="dt">{{ d.date|fdate }}</span><span class="t">{{ d.title }}</span>
+      </a></li>
+    {% endfor %}
+    </ol>
+  </div>
+</article>
+{% endblock %}

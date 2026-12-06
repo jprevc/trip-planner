@@ -1,0 +1,14 @@
+destination: ""            # e.g. "Portugal — Lisbon & Algarve"
+status: dreaming            # dreaming | planning | booked | active | done
+dates:
+  start:                    # YYYY-MM-DD
+  end:                      # YYYY-MM-DD
+  flexible: true
+travelers: all              # or list names from family.yaml
+budget:
+  total_eur:
+  notes: ""
+fixed_points: []            # things the plan must accommodate
+transport:
+  there: ""                 # e.g. "fly LJU→LIS"
+  local: ""                 # decided in decisions.md: car vs public transport

@@ -1,0 +1,10 @@
+services:
+  trip-viewer:
+    build: .
+    image: trip-viewer:latest
+    container_name: trip-viewer
+    ports:
+      - "${TRIP_VIEWER_PORT:-8500}:8000"
+    volumes:
+      - "${TRIPS_DIR:-${HOME}/Sync/travel}:/trips:ro"
+    restart: unless-stopped

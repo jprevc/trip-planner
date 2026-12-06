@@ -1,0 +1,19 @@
+# Map data for the trip viewer. Coordinates are WGS84 (decimal degrees).
+# Look them up (e.g. OpenStreetMap) — never guess. Bases may be approximate
+# until lodging is booked; move them to the real address then.
+#
+# stops: every place that should appear on the map.
+#   kind:  base (where we sleep) | sight | transit (airport, ferry) | info (hospital etc.)
+#   match: extra names used in the day files' links, so the viewer can number them.
+# days:  the order we move through stops each day; draws the route and the day's legs.
+
+stops:
+  # example-airport:
+  #   name: Example Airport
+  #   kind: transit
+  #   lat: 0.0
+  #   lon: 0.0
+  #   note: Arrive and depart.
+
+days:
+  # 1: [example-airport, first-base]

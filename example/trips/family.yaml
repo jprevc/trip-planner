@@ -1,0 +1,30 @@
+# Example family for the demo trip. Fictional: replace with your own (see templates/family.yaml).
+home_base: "Graz, Austria"
+home_airports: [GRZ, VIE]
+languages: [German, English]
+
+travelers:
+  - name: Ana
+    role: parent
+  - name: Tom
+    role: parent
+  - name: Lina
+    role: child
+    born: 2021-03
+  - name: Max
+    role: child
+    born: 2024-09
+    notes: "toddler: carrier for hikes, afternoon nap"
+
+preferences:
+  pace: balanced
+  interests: [mountains, lakes, easy hikes, local food]
+  avoid: [long drives >3h, crowded viewpoints at midday]
+  food_notes: ""
+  lodging: "apartments with a kitchen"
+  budget_style: mid
+
+logistics:
+  driving_ok: true
+  car_seats_needed: 2
+  mobility_notes: "Max rides in a carrier; Lina walks up to ~6 km"

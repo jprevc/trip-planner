@@ -1,0 +1,28 @@
+# Who we are — read by the planner at the start of every trip.
+# Template: copy to $TRIPS_DIR/family.yaml (new-trip.sh does it on first run) and fill in.
+
+home_base: ""                    # e.g. "Ljubljana, Slovenia"
+home_airports: []               # e.g. [LJU, VCE]
+languages: []
+
+travelers:
+  - name: # you
+    role: parent
+  - name: # partner
+    role: parent
+  - name: # child
+    role: child
+    born:  # YYYY-MM — used to judge realistic pace/activities
+
+preferences:
+  pace: relaxed          # relaxed | balanced | packed
+  interests: []          # e.g. [nature, museums, beaches, food, trains]
+  avoid: []              # e.g. [long drives >2h, nightlife areas]
+  food_notes: ""         # allergies, picky eaters, must-try foods
+  lodging: ""            # e.g. "apartments with kitchen over hotels"
+  budget_style: mid      # shoestring | mid | comfortable
+
+logistics:
+  driving_ok: true       # willing to rent/drive abroad
+  car_seats_needed: 0
+  mobility_notes: ""     # strollers, walking limits, etc.

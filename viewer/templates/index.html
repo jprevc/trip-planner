@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block bodyclass %}home-page{% endblock %}
+{% block solo %}
+<h1>Trips</h1>
+{% if not trips %}<p class="empty">No trips yet. Start one with <code>./new-trip.sh &lt;YYYY-MM&gt; &lt;destination&gt;</code> in the planner repo.</p>{% endif %}
+<ol class="triplist">
+{% for t in trips %}
+  <li><a href="{{ url_for('trip', name=t.name) }}">
+    <span class="badge">{{ t.start.strftime('%b %Y') if t.start else t.name[:7] }}</span>
+    <span class="t">{{ t.meta.destination or t.name }}</span>
+    <span class="dt">{% if t.start and t.end %}{{ t.start|fdate }} → {{ t.end|fdate }}{% endif %}</span>
+    <span class="status">{% if t.start and t.end and t.start <= today <= t.end %}On the trip{% else %}{{ t.meta.status or '' }}{% endif %}</span>
+  </a></li>
+{% endfor %}
+</ol>
+{% endblock %}

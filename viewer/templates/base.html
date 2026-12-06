@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#18202a">
+<title>{% block title %}Trips{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='fonts.css') }}">
+{% if trip and trip.map %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.css') }}">{% endif %}
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <a class="home" href="{{ url_for('index') }}" aria-label="All trips">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg>
+    <span>Trips</span>
+  </a>
+  {% if trip %}
+  <span class="badge">{{ trip.start.strftime('%b %Y') if trip.start else trip.name[:7] }}</span>
+  <a class="mast-title" href="{{ url_for('trip', name=trip.name) }}">{{ trip.meta.destination or trip.name }}</a>
+  <span class="mast-meta">
+    {% if trip.start and trip.end %}<span>{{ trip.start|fdate }} → {{ trip.end|fdate }}</span><span>{{ (trip.end - trip.start).days }} nights</span>{% endif %}
+    {% if trip.meta.budget and trip.meta.budget.total_eur %}<span>Target €{{ '{:,}'.format(trip.meta.budget.total_eur) }}</span>{% endif %}
+    {% if trip.meta.status %}<span class="status">{{ trip.meta.status }}</span>{% endif %}
+  </span>
+  <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="tripmenu" aria-label="Trip menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  {% endif %}
+</header>
+{% if trip %}
+<nav class="tripmenu" id="tripmenu" aria-label="Trip menu" hidden>
+  <a class="{{ 'on' if active == 'overview' }}" href="{{ url_for('trip', name=trip.name) }}">Overview</a>
+  {% for slug, title in trip.docs %}<a class="{{ 'on' if active == slug }}" href="{{ url_for('doc', name=trip.name, slug=slug) }}">{{ title }}</a>{% endfor %}
+  <a class="alltrips" href="{{ url_for('index') }}">All trips</a>
+</nav>
+{% endif %}
+{% if trip %}
+<div class="atlas{% block layoutclass %}{% endblock %}">
+  <nav class="index" aria-label="Trip contents">
+    <a class="row ov{{ ' on' if active == 'overview' }}" href="{{ url_for('trip', name=trip.name) }}"{% if active == 'overview' %} aria-current="page"{% endif %}>Overview</a>
+    <h2 class="grp">Days</h2>
+    <ol class="days">
+    {% for d in trip.days %}
+      <li><a class="row{{ ' on' if active == 'day-' ~ d.slug }}{{ ' today' if trip.today and trip.today.num == d.num }}" href="{{ url_for('day', name=trip.name, num=d.slug) }}"{% if active == 'day-' ~ d.slug %} aria-current="page"{% endif %}>
+        <b class="disc">{{ d.num }}</b>
+        <span class="t">{{ d.title }}</span>
+        <span class="dt">{% if trip.today and trip.today.num == d.num %}Today{% else %}{{ d.date|fdate }}{% endif %}</span>
+      </a></li>
+    {% endfor %}
+    </ol>
+    <h2 class="grp">Plan</h2>
+    <ul class="docs">
+    {% for slug, title in trip.docs %}
+      <li><a class="row{{ ' on' if active == slug }}" href="{{ url_for('doc', name=trip.name, slug=slug) }}"{% if active == slug %} aria-current="page"{% endif %}>{{ title }}</a></li>
+    {% endfor %}
+    </ul>
+  </nav>
+  <main id="main" class="col">{% block main %}{% endblock %}</main>
+  {% block aside %}
+  {% if trip.map %}
+  <section class="mapcol" id="mapcol" aria-label="Map">
+    <div class="mapbar">
+      <span class="maptitle">{% if focus_day %}Map · day {{ focus_day }}{% else %}Map · whole trip{% endif %}</span>
+      <button type="button" class="mapclose" id="mapclose" aria-label="Close map">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="map" class="map"></div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="ln trip"></i>Trip route</span>
+      {% if focus_day %}<span><i class="ln day"></i>Day {{ focus_day }}</span>{% endif %}
+      {% set kinds = trip.map.stops|map(attribute='kind')|unique|list %}
+      {% if 'base' in kinds %}<span><i class="mk base"></i>Base</span>{% endif %}
+      {% if 'sight' in kinds %}<span><i class="mk sight"></i>Place</span>{% endif %}
+      {% if 'transit' in kinds %}<span><i class="mk transit"></i>Airport / transit</span>{% endif %}
+      {% if 'info' in kinds %}<span><i class="mk info"></i>Useful (hospital etc.)</span>{% endif %}
+    </div>
+  </section>
+  {% else %}
+  <section class="mapcol plate" aria-label="Map">
+    <div class="mapbar"><span class="maptitle">Map</span></div>
+    <div class="plate-body"><p><strong>No map for this trip yet.</strong> The planner adds the stops and each day's route in <code>map.yaml</code>; the map appears here when it does.</p></div>
+  </section>
+  {% endif %}
+  {% endblock %}
+</div>
+<aside class="placepanel" id="placepanel" role="dialog" aria-label="Place details" hidden
+       data-url="{{ url_for('place_panel', name=trip.name, pid='__ID__') }}">
+  <div class="mapbar"><span class="maptitle">Place</span>
+    <button type="button" class="mapclose pp-close" aria-label="Close place details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="pp-body" id="pp-body"></div>
+</aside>
+<script src="{{ url_for('static', filename='nav.js') }}"></script>
+{% if trip.map %}
+<button type="button" class="mapopen" id="mapopen">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg>
+  Map
+</button>
+<script>window.TRIP_MAP = {{ trip.map|tojson }}; window.FOCUS_DAY = {{ focus_day|tojson }};
+window.DAY_URL = {{ url_for('day', name=trip.name, num='00')|tojson }};</script>
+<script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endif %}
+{% else %}
+<main id="main" class="solo">{% block solo %}{% endblock %}</main>
+{% endif %}
+</body>
+</html>

@@ -1,0 +1,460 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T13:40:04+00:00",
+  "title": "Design System: Trip viewer",
+  "extensions": {
+    "colorMeta": {
+      "atlas-paper": {
+        "role": "neutral",
+        "displayName": "Atlas Paper",
+        "canonical": "oklch(98.7% 0.005 106)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#272725",
+          "#454543",
+          "#666663",
+          "#898986",
+          "#aeaeab",
+          "#d1d1cf",
+          "#eeeeed"
+        ]
+      },
+      "paper-shade": {
+        "role": "neutral",
+        "displayName": "Paper Shade",
+        "canonical": "oklch(95.8% 0.011 112)",
+        "tonalRamp": [
+          "#0b0b09",
+          "#262723",
+          "#454640",
+          "#666760",
+          "#898a83",
+          "#aeaea9",
+          "#d1d1cd",
+          "#eeefeb"
+        ]
+      },
+      "sheet-white": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(24.0% 0.023 254)",
+        "tonalRamp": [
+          "#080b10",
+          "#22272e",
+          "#3f464f",
+          "#5e6772",
+          "#818a96",
+          "#a7afb9",
+          "#cbd2da",
+          "#eaeff6"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "oklch(42.8% 0.023 256)",
+        "tonalRamp": [
+          "#080b10",
+          "#22272e",
+          "#3f464f",
+          "#5e6773",
+          "#818a96",
+          "#a7afb9",
+          "#cbd2da",
+          "#eaeff6"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "oklch(55.6% 0.022 256)",
+        "tonalRamp": [
+          "#080b10",
+          "#22272d",
+          "#3f464e",
+          "#5e6772",
+          "#828a95",
+          "#a7afb8",
+          "#cbd2da",
+          "#eaeff6"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "oklch(87.9% 0.018 117)",
+        "tonalRamp": [
+          "#0b0c08",
+          "#262721",
+          "#44463e",
+          "#65675d",
+          "#888b80",
+          "#adafa6",
+          "#d0d2ca",
+          "#eeefe9"
+        ]
+      },
+      "road-red": {
+        "role": "primary",
+        "displayName": "Road Red",
+        "canonical": "oklch(57.7% 0.192 29)",
+        "tonalRamp": [
+          "#1f0000",
+          "#4e0402",
+          "#840a05",
+          "#b7271c",
+          "#de5747",
+          "#fb8877",
+          "#fcc0b6",
+          "#ffe9e5"
+        ]
+      },
+      "road-red-ink": {
+        "role": "primary",
+        "displayName": "Road Red Ink",
+        "canonical": "oklch(50.9% 0.174 30)",
+        "tonalRamp": [
+          "#1f0000",
+          "#4d0603",
+          "#7f1910",
+          "#b13326",
+          "#d75e4e",
+          "#f58d7d",
+          "#ffbfb4",
+          "#ffe9e5"
+        ]
+      },
+      "road-yellow": {
+        "role": "secondary",
+        "displayName": "Road Yellow",
+        "canonical": "oklch(83.2% 0.159 89)",
+        "tonalRamp": [
+          "#100a00",
+          "#312502",
+          "#564205",
+          "#7d620e",
+          "#a7841b",
+          "#cdaa4d",
+          "#ebce86",
+          "#feedc4"
+        ]
+      },
+      "road-yellow-soft": {
+        "role": "secondary",
+        "displayName": "Road Yellow Soft",
+        "canonical": "oklch(95.4% 0.053 94)",
+        "tonalRamp": [
+          "#0f0b01",
+          "#2c2612",
+          "#4c452a",
+          "#6f6644",
+          "#928968",
+          "#b6ae92",
+          "#d8d1ba",
+          "#f4efdb"
+        ]
+      },
+      "motorway-blue": {
+        "role": "tertiary",
+        "displayName": "Motorway Blue",
+        "canonical": "oklch(48.0% 0.135 259)",
+        "tonalRamp": [
+          "#000924",
+          "#082450",
+          "#1e437d",
+          "#3665ae",
+          "#5b89d2",
+          "#88afee",
+          "#b6d3ff",
+          "#e6effe"
+        ]
+      },
+      "motorway-blue-soft": {
+        "role": "tertiary",
+        "displayName": "Motorway Blue Soft",
+        "canonical": "oklch(93.8% 0.017 259)",
+        "tonalRamp": [
+          "#090b0f",
+          "#23272c",
+          "#41454c",
+          "#61666f",
+          "#848a92",
+          "#a9aeb6",
+          "#cdd1d8",
+          "#ebeff4"
+        ]
+      },
+      "land-green": {
+        "role": "tertiary",
+        "displayName": "Land Green",
+        "canonical": "oklch(92.3% 0.029 131)",
+        "tonalRamp": [
+          "#090c07",
+          "#23281f",
+          "#41483b",
+          "#616a59",
+          "#848d7c",
+          "#a9b1a3",
+          "#cdd4c8",
+          "#ebf1e7"
+        ]
+      },
+      "forest-ink": {
+        "role": "tertiary",
+        "displayName": "Forest Ink",
+        "canonical": "oklch(48.3% 0.090 142)",
+        "tonalRamp": [
+          "#020f01",
+          "#142d12",
+          "#2d4f2a",
+          "#497244",
+          "#6d9668",
+          "#96b992",
+          "#bedbba",
+          "#def7db"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles: day title, trip destination."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Prose section headings on a 3px ink rule; masthead trip title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sub-sections, popup headings."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Fact-strip values: day count, grid square, driving total."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading text, 68ch measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase condensed terms, group headings, table headers, badge."
+      }
+    },
+    "shadows": [
+      {
+        "name": "marker-lift",
+        "value": "0 1px 4px rgba(24,32,42,.35)",
+        "purpose": "Resting map markers."
+      },
+      {
+        "name": "marker-active",
+        "value": "0 0 0 2px #d33a2c, 0 2px 6px rgba(24,32,42,.4)",
+        "purpose": "Active stop marker halo (ring colour follows the stop kind)."
+      },
+      {
+        "name": "popup",
+        "value": "0 6px 18px rgba(24,32,42,.22)",
+        "purpose": "Map popups."
+      },
+      {
+        "name": "float-button",
+        "value": "0 6px 16px rgba(24,32,42,.25)",
+        "purpose": "Floating phone Map button."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 3px solid #f2c12e; outline-offset: 2px; box-shadow: 0 0 0 5px #18202a",
+        "purpose": "Every :focus-visible element."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All state transitions (marker flash, stop-ref hover, map sheet)."
+      },
+      {
+        "name": "sheet-in",
+        "value": "clip-path inset(100% 0 0 0) to inset(0), .32s ease",
+        "purpose": "Full-screen map sheet opening on phones and doc pages."
+      },
+      {
+        "name": "marker",
+        "value": "transform .25s ease; flash scale(1.35)",
+        "purpose": "Stop highlight when flown to from the text."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition none",
+        "purpose": "prefers-reduced-motion removes all motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "max-width: 1023px",
+        "purpose": "Day strip, single reading column, map as full-screen sheet."
+      },
+      {
+        "name": "narrow-desktop",
+        "value": "max-width: 1280px",
+        "purpose": "220px index, map minmax(360px, 38%)."
+      },
+      {
+        "name": "spread",
+        "value": "min-width: 1024px",
+        "purpose": "Three-column atlas spread (design origin)."
+      }
+    ],
+    "map": {
+      "tripRoute": {
+        "casing": "#c99c12 weight 8",
+        "line": "road-yellow weight 5"
+      },
+      "dayRoute": {
+        "casing": "ink weight 8",
+        "line": "road-red weight 5"
+      },
+      "gridLines": "ink weight 1 opacity .3",
+      "grid": "A to E columns, 1 to 5 rows, 24px rails on top and left edges",
+      "tiles": "OpenStreetMap, saturate(.85) contrast(.98) over land-green",
+      "routing": "OSRM driving, straight-line fallback"
+    }
+  },
+  "components": [
+    {
+      "name": "Masthead badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Month-and-year badge at the left of the masthead; also marks trips in the trip list.",
+      "html": "<span class=\"ds-badge\">Feb 2027</span>",
+      "css": ".ds-badge { display: inline-block; background: var(--yellow, #f2c12e); color: var(--ink, #18202a); font: 700 14px/1 \"Barlow Condensed\", \"Arial Narrow\", sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: 7px 10px; }"
+    },
+    {
+      "name": "Stop discs",
+      "kind": "custom",
+      "refersTo": "stop-disc",
+      "description": "Numbered stop discs by kind (place, base, transit, useful) and the active state; shared by index, map and text.",
+      "html": "<div class=\"ds-discs\"><span class=\"ds-disc\">1</span><span class=\"ds-disc ds-on\">2</span><span class=\"ds-disc ds-base\">3</span><span class=\"ds-disc ds-transit\">4</span><span class=\"ds-disc ds-info\">5</span></div>",
+      "css": ".ds-discs { display: flex; gap: 12px; padding: 12px; background: var(--green, #dfead6); } .ds-disc { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: var(--red-ink, #b42d21); border: 2.5px solid var(--red, #d33a2c); font: 700 15px/1 \"Barlow Condensed\", \"Arial Narrow\", sans-serif; box-shadow: 0 1px 4px rgba(24,32,42,.35); transition: transform .25s cubic-bezier(0.16,1,0.3,1); } .ds-disc:hover { transform: scale(1.12); } .ds-disc.ds-on { background: var(--red, #d33a2c); color: #fff; border-color: #fff; box-shadow: 0 0 0 2px var(--red, #d33a2c), 0 2px 6px rgba(24,32,42,.4); } .ds-disc.ds-base { border-radius: 4px; border-color: var(--ink, #18202a); color: var(--ink, #18202a); } .ds-disc.ds-transit { border-color: var(--blue, #2a5ba8); color: var(--blue, #2a5ba8); } .ds-disc.ds-info { border-color: var(--green-ink, #3f6b3a); color: var(--green-ink, #3f6b3a); }"
+    },
+    {
+      "name": "Stop-ref in text",
+      "kind": "button",
+      "refersTo": "stop-ref",
+      "description": "Filled disc before a link naming a map stop; clicking flies the map there.",
+      "html": "<p class=\"ds-p\"><button class=\"ds-ref\" type=\"button\">3</button><a href=\"#\">Harbour viewpoint</a>, 20 min walk.</p>",
+      "css": ".ds-p { font: 400 17px/1.6 \"Barlow\", system-ui, sans-serif; color: var(--ink, #18202a); margin: 0; } .ds-p a { color: var(--blue, #2a5ba8); text-underline-offset: 3px; } .ds-ref { display: inline-flex; align-items: center; justify-content: center; vertical-align: 1px; width: 22px; height: 22px; margin-right: 6px; padding: 0; border: 0; border-radius: 50%; background: var(--red, #d33a2c); color: #fff; font: 700 13px/1 \"Barlow Condensed\", \"Arial Narrow\", sans-serif; cursor: pointer; transition: transform .2s cubic-bezier(0.16,1,0.3,1), box-shadow .2s; } .ds-ref:hover { transform: scale(1.12); box-shadow: 0 2px 6px rgba(24,32,42,.35); } .ds-ref:focus-visible { outline: 3px solid var(--yellow, #f2c12e); outline-offset: 2px; box-shadow: 0 0 0 5px var(--ink, #18202a); }"
+    },
+    {
+      "name": "Day index",
+      "kind": "nav",
+      "refersTo": "index-row-active",
+      "description": "Desktop day index: disc, title, date; current page inverted in ink, today's date in red.",
+      "html": "<nav class=\"ds-index\"><div class=\"ds-grp\">Days</div><a class=\"ds-row\" href=\"#\"><b class=\"ds-d\">1</b><span>Arrival and harbour</span><small>Sat 13 Feb</small></a><a class=\"ds-row ds-cur\" href=\"#\"><b class=\"ds-d\">2</b><span>Coast road north</span><small>Today</small></a><a class=\"ds-row\" href=\"#\"><b class=\"ds-d\">3</b><span>Rest day</span><small>Mon 15 Feb</small></a></nav>",
+      "css": ".ds-index { width: 248px; background: var(--paper, #fbfbf7); border-right: 1px solid var(--rule, #d6d9cc); padding: 8px 0; } .ds-grp { margin: 10px 20px 6px; font: 700 13px \"Barlow Condensed\", \"Arial Narrow\", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3, #6b7480); } .ds-row { display: grid; grid-template-columns: 28px 1fr; column-gap: 10px; padding: 8px 20px; color: var(--ink, #18202a); text-decoration: none; font: 500 15px/1.3 \"Barlow\", system-ui, sans-serif; } .ds-row:hover { background: var(--paper-2, #f1f2ea); } .ds-row:focus-visible { outline: 3px solid var(--yellow, #f2c12e); outline-offset: 2px; box-shadow: 0 0 0 5px var(--ink, #18202a); } .ds-row span, .ds-row small { grid-column: 2; } .ds-row small { font: 600 12.5px \"Barlow\", system-ui, sans-serif; color: var(--ink-3, #6b7480); } .ds-d { grid-row: span 2; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--paper, #fbfbf7); color: var(--red-ink, #b42d21); border: 2px solid var(--red, #d33a2c); font: 700 15px/1 \"Barlow Condensed\", \"Arial Narrow\", sans-serif; } .ds-row.ds-cur { background: var(--ink, #18202a); color: var(--paper, #fbfbf7); } .ds-row.ds-cur small { color: var(--yellow, #f2c12e); font-weight: 700; } .ds-row.ds-cur .ds-d { background: var(--red, #d33a2c); color: #fff; border-color: var(--paper, #fbfbf7); }"
+    },
+    {
+      "name": "Fact strip",
+      "kind": "card",
+      "refersTo": "fact-strip",
+      "description": "Ruled legend box under the day title: day, date, grid square, driving, sleeping, weather.",
+      "html": "<dl class=\"ds-facts\"><div><dt>Day</dt><dd class=\"ds-n\">2 of 8</dd></div><div class=\"ds-w2\"><dt>Date</dt><dd>Sunday 14 February</dd></div><div><dt>Grid</dt><dd class=\"ds-n\">C3</dd></div><div><dt>Driving</dt><dd class=\"ds-n\">142 km · 2 h 05</dd></div><div class=\"ds-w3\"><dt>Sleeping at</dt><dd>Cabin by the lake</dd></div></dl>",
+      "css": ".ds-facts { display: flex; flex-wrap: wrap; margin: 0; border: 2px solid var(--ink, #18202a); background: #fff; max-width: 620px; } .ds-facts > div { flex: 1 1 90px; padding: 9px 14px 10px; border-right: 1.5px solid var(--ink, #18202a); border-bottom: 1.5px solid var(--ink, #18202a); margin: 0 -1.5px -1.5px 0; } .ds-facts .ds-w2 { flex: 2 1 215px; } .ds-facts .ds-w3 { flex: 3 1 240px; } .ds-facts dt { font: 700 12px \"Barlow Condensed\", \"Arial Narrow\", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3, #6b7480); } .ds-facts dd { margin: 2px 0 0; font: 500 15.5px/1.4 \"Barlow\", system-ui, sans-serif; color: var(--ink, #18202a); } .ds-facts dd.ds-n { font: 700 20px/1.2 \"Barlow Condensed\", \"Arial Narrow\", sans-serif; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Time rail",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "A day's timed plan: condensed times on a 2px ink rail, hairlines between entries.",
+      "html": "<ul class=\"ds-plan\"><li><span class=\"ds-t\">08:30</span><span class=\"ds-w\">Breakfast, pack the car</span></li><li><span class=\"ds-t\">10:00</span><span class=\"ds-w\">Drive the coast road, stop at the viewpoint</span></li><li><span class=\"ds-t\">13:00</span><span class=\"ds-w\">Lunch in the harbour</span></li></ul>",
+      "css": ".ds-plan { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule, #d6d9cc); max-width: 620px; font: 400 17px/1.6 \"Barlow\", system-ui, sans-serif; color: var(--ink, #18202a); } .ds-plan li { display: grid; grid-template-columns: 76px minmax(0,1fr); border-bottom: 1px solid var(--rule, #d6d9cc); } .ds-t { padding: 9px 12px 9px 0; border-right: 2px solid var(--ink, #18202a); font: 700 17px/1.55 \"Barlow Condensed\", \"Arial Narrow\", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .02em; } .ds-w { padding: 9px 0 9px 16px; }"
+    },
+    {
+      "name": "Map button",
+      "kind": "button",
+      "refersTo": "map-button",
+      "description": "Floating phone button that opens the map as a full-screen sheet.",
+      "html": "<button class=\"ds-mapbtn\" type=\"button\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z\"/><path d=\"M9 4v13.5M15 6.5V20\"/></svg>Map</button>",
+      "css": ".ds-mapbtn { display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 20px; border: 2px solid var(--ink, #18202a); border-radius: 0; background: var(--yellow, #f2c12e); color: var(--ink, #18202a); cursor: pointer; font: 700 17px \"Barlow Condensed\", \"Arial Narrow\", sans-serif; letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 6px 16px rgba(24,32,42,.25); } .ds-mapbtn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; } .ds-mapbtn:hover { background: var(--yellow-soft, #fbf0c8); } .ds-mapbtn:focus-visible { outline: 3px solid var(--yellow, #f2c12e); outline-offset: 2px; box-shadow: 0 0 0 5px var(--ink, #18202a); }"
+    },
+    {
+      "name": "Map legend",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Legend bar under the map; swatches drawn exactly as the map draws routes and markers.",
+      "html": "<div class=\"ds-legend\"><span><i class=\"ds-ln ds-trip\"></i>Trip route</span><span><i class=\"ds-ln ds-day\"></i>Day 2</span><span><i class=\"ds-mk\"></i>Place</span><span><i class=\"ds-mk ds-b\"></i>Base</span><span><i class=\"ds-mk ds-tr\"></i>Airport / transit</span></div>",
+      "css": ".ds-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 9px 14px; background: var(--paper, #fbfbf7); border-top: 1.5px solid var(--ink, #18202a); font: 600 13px \"Barlow\", system-ui, sans-serif; color: var(--ink-2, #47505c); } .ds-legend span { display: inline-flex; align-items: center; gap: 7px; } .ds-ln { width: 22px; height: 6px; } .ds-trip { background: var(--yellow, #f2c12e); box-shadow: inset 0 0 0 1px #c99c12; } .ds-day { background: var(--red, #d33a2c); box-shadow: 0 0 0 1.5px var(--ink, #18202a); } .ds-mk { width: 15px; height: 15px; border-radius: 50%; background: #fff; border: 2.5px solid var(--red, #d33a2c); } .ds-mk.ds-b { border-radius: 3px; border-color: var(--ink, #18202a); } .ds-mk.ds-tr { border-color: var(--blue, #2a5ba8); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Road Atlas Spread",
+    "overview": "Every trip renders as a page of a printed road atlas. The map is a plate with grid references on its margins, not a widget in a card; the reading column is the plate's legend, with numbered places that match the numbered discs on the map. Paper and ink carry almost everything. Colour belongs to the road: red for the active day and its route, yellow for the whole trip's line and the masthead badge, blue for links and transit, pale green for land.\n\nThis is the one template for every trip (Arctic winter, summer coast, tropics), so nothing is themed to a destination. It was designed PC first, as a three-column spread at 1024px and up, then adapted for the phone as the on-trip companion: a day strip, a calm reading column, and the map as a full-screen sheet one tap away. Density is moderate: a reading measure of 68ch, ruled lists, no decoration that is not also information.",
+    "keyCharacteristics": [
+      "Paper white and ink, hard 1.5 to 3px ink rules, square-cornered containers.",
+      "Barlow Condensed for headings, labels and every numeral; Barlow for reading.",
+      "Numbered stop discs shared between text and map: one numbering system.",
+      "Grid references (A to E across, 1 to 5 down) framing the map and quoted in the day's fact strip.",
+      "Today's legs drawn red, cased in ink, over the yellow trip line."
+    ],
+    "rules": [
+      {
+        "name": "The Road Colour Rule",
+        "body": "Red, yellow, blue and green each mean one thing on the map, and the text uses the same meaning. Red is the active day; yellow is the whole trip; blue is transit or a link; green is land or a useful service. Never use them as decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Legend Matches Rule",
+        "body": "Every legend swatch is drawn the way the map draws it: the same ring colour, the same casing, the same shape per stop kind.",
+        "section": "colors"
+      },
+      {
+        "name": "The Condensed Numbers Rule",
+        "body": "Every number a reader scans for (day, time, grid square, kilometres, stop number) is set in Barlow Condensed bold with tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Spread Rule",
+        "body": "On a desktop the map is always on screen beside the text; never make the reader scroll or click to see where a place is.",
+        "section": "layout"
+      },
+      {
+        "name": "The Ink, Not Shadow Rule",
+        "body": "Boxes on the page are separated by a 1.5 to 3px ink rule. A shadow is only for something floating over the map or page.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep one template for every trip; express a trip only through its content, map.yaml and the numbered stops, never per-trip colours or code.",
+      "Do number every place the map knows, in the text and on the map, with the same disc and the same kind colour.",
+      "Do set times, distances, grid squares and day numbers in Barlow Condensed bold with tabular figures.",
+      "Do frame boxes with ink rules (3px page, 2px frame, 1.5px divider) on atlas paper or sheet white.",
+      "Do design changes at the 1024px+ spread first, then adapt them to the phone strip, column and map sheet.",
+      "Do draw icons as inline SVG strokes in currentColor (map fold, close cross, zoom plus and minus)."
+    ],
+    "donts": [
+      "Don't use the road colours as decoration; each means one thing on the map.",
+      "Don't round containers or controls; circles are for stops only.",
+      "Don't put card shadows on page content; shadows are for markers, popups and the floating Map button.",
+      "Don't theme the template to a destination (snow, beach or tropical palettes or imagery).",
+      "Don't hide information behind hover; every fact has to work one-handed on a phone outdoors.",
+      "Don't use glyph or emoji icons or an icon font."
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ doc_title }} · {{ trip.meta.destination or trip.name }}{% endblock %}
+{% block layoutclass %} is-doc{% endblock %}
+{% block main %}
+<article class="read prose">{{ content }}</article>
+{% endblock %}
+{% block aside %}
+{% if toc|length > 1 %}
+<nav class="toc" aria-label="On this page">
+  <h2 class="grp">On this page</h2>
+  <ol>{% for h in toc %}<li><a href="#{{ h.id }}">{{ h.name }}</a></li>{% endfor %}</ol>
+</nav>
+{% else %}<span></span>{% endif %}
+{% if trip.map %}
+<section class="mapcol overlay-only" id="mapcol" aria-label="Map">
+  <div class="mapbar"><span class="maptitle">Map · whole trip</span>
+    <button type="button" class="mapclose" id="mapclose" aria-label="Close map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div id="map" class="map"></div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,52 @@
+# Map data for the trip viewer (demo trip). Coordinates from OpenStreetMap (Nominatim).
+stops:
+  innsbruck-airport:
+    name: Innsbruck Airport
+    kind: transit
+    lat: 47.2597
+    lon: 11.3419
+    note: Arrive and depart; rental car.
+  ortisei-base:
+    name: Ortisei base
+    kind: base
+    lat: 46.5752
+    lon: 11.6721
+    note: Apartment in Ortisei, nights 1–2 (marker is the village centre).
+  alpe-di-siusi:
+    name: Alpe di Siusi
+    kind: sight
+    lat: 46.5424
+    lon: 11.6170
+    note: Compatsch cable car station; meadow walks.
+  dobbiaco-base:
+    name: Dobbiaco base
+    kind: base
+    lat: 46.6934
+    lon: 12.2268
+    note: Apartment in Dobbiaco, nights 3–5 (marker is the village centre).
+  lago-di-dobbiaco:
+    name: Lago di Dobbiaco
+    kind: sight
+    lat: 46.7037
+    lon: 12.2190
+    note: Flat 2.5 km loop round the lake.
+  lago-di-braies:
+    name: Lago di Braies
+    kind: sight
+    lat: 46.6947
+    lon: 12.0858
+    note: Lake loop 3.5 km; summer access restrictions on the road.
+  tre-cime:
+    name: Tre Cime di Lavaredo
+    kind: sight
+    lat: 46.6122
+    lon: 12.2961
+    note: Rifugio Auronzo car park at the end of the toll road.
+
+days:
+  1: [innsbruck-airport, ortisei-base]
+  2: [ortisei-base, alpe-di-siusi, ortisei-base]
+  3: [ortisei-base, dobbiaco-base, lago-di-dobbiaco, dobbiaco-base]
+  4: [dobbiaco-base, lago-di-braies, dobbiaco-base]
+  5: [dobbiaco-base, tre-cime, dobbiaco-base]
+  6: [dobbiaco-base, innsbruck-airport]

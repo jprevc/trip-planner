@@ -1,0 +1,20 @@
+destination: "Dolomites — Val Gardena & Alta Pusteria"
+status: planning            # dreaming | planning | booked | active | done
+dates:
+  start: 2027-07-10         # Saturday
+  end: 2027-07-15           # Thursday — 5 nights
+  flexible: false
+travelers: all              # Ana, Tom, Lina (6), Max (2)
+budget:
+  total_eur: 2200
+  notes: "Lodging is most of it; see research.md#budget."
+fixed_points: []
+transport:
+  there: "fly GRZ → INN (or drive from home, ~4.5 h)"
+  local: "rental car from Innsbruck Airport (see decisions.md)"
+bases:
+  - {where: Ortisei, nights: 2, from: 2027-07-10, lodging: TBD}
+  - {where: Dobbiaco, nights: 3, from: 2027-07-12, lodging: TBD}
+notes: |
+  DEMO TRIP for the viewer screenshot and for trying the viewer. The family is fictional
+  and the facts were not checked for an actual trip: don't plan from it.

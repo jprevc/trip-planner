@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{{ p.name }} · {{ trip.meta.destination or trip.name }}{% endblock %}
+{% block main %}
+<div class="read placepage">{% include "_place.html" %}</div>
+{% endblock %}
